@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d32">
+<title>14 — يوم بانا</title>
+<style>
+:root{--forest:#173d32;--deep:#102b25;--green:#285c49;--sage:#9aab8a;--cream:#f4ecd9;--paper:#fff9eb;--gold:#c6a66a;--brown:#765b43;--ink:#3e392f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#315b48 0,#173d32 52%,#102b25 100%);color:var(--cream);font-family:Tahoma,"Arial",sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px;position:relative;isolation:isolate}
+.scene:before,.scene:after{content:"";position:fixed;width:240px;height:240px;border:1px solid #d5c08a20;border-radius:50%;z-index:-1}.scene:before{top:-100px;right:-80px}.scene:after{bottom:-120px;left:-70px}
+.panel{width:min(720px,100%);text-align:center}.eyebrow{color:#d6c18e;letter-spacing:3px;font-size:12px;margin-bottom:16px}.headline{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,7vw,54px);margin:0 0 12px}.sub{color:#e1d8c4;line-height:1.9;margin:0 auto 28px;max-width:480px}
+.gift-wrap{height:310px;display:grid;place-items:center;perspective:900px;margin:15px auto 24px}
+.gift{width:190px;height:155px;position:relative;transform-style:preserve-3d;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 25px 20px #071b16aa)}
+.gift-box{position:absolute;bottom:0;left:10px;width:170px;height:115px;background:linear-gradient(135deg,#287354,#123d30);border:1px solid #bba16b;box-shadow:inset 0 0 22px #ffffff12}
+.gift-box:before{content:"";position:absolute;left:70px;top:0;width:28px;height:100%;background:linear-gradient(90deg,#d7c18d,#f2e2b7,#b69a60)}
+.lid{position:absolute;left:0;top:20px;width:190px;height:35px;background:linear-gradient(135deg,#347d5b,#174633);border:1px solid #d2b778;transform-origin:8% 100%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);z-index:3}
+.lid:before{content:"";position:absolute;left:80px;top:0;width:28px;height:100%;background:#d9c18d}
+.bow{position:absolute;top:-9px;left:75px;width:40px;height:27px;z-index:4}.bow:before,.bow:after{content:"";position:absolute;width:23px;height:17px;border:5px solid #ddc998;border-radius:70% 20% 70% 20%;transform:rotate(20deg)}.bow:after{left:18px;transform:scaleX(-1) rotate(20deg)}
+.gift.open .lid{transform:translate(-18px,-85px) rotate(-28deg)}
+.gift.open{animation:none}
+.gift-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#d4bd7650,transparent 68%);opacity:0;transition:opacity 1s}
+.gift.open+.gift-glow{opacity:1}
+.heart{position:absolute;z-index:2;font-size:76px;top:50%;left:50%;transform:translate(-50%,-25%) scale(.2);opacity:0;transition:all 1s .45s;color:#5da77c;text-shadow:0 0 28px #c9e4a8}
+.gift.open .heart{opacity:1;transform:translate(-50%,-105%) scale(1)}
+.action{border:1px solid #d3bd83;background:linear-gradient(135deg,#d7c493,#b89b63);color:#17372c;padding:14px 28px;border-radius:999px;font-weight:bold;box-shadow:0 8px 24px #071b1644;transition:.2s}
+.action:hover{transform:translateY(-2px);filter:brightness(1.06)}.action:disabled{opacity:.5;cursor:default}
+.hidden{display:none!important}
+.fade-in{animation:appear .8s ease both}
+.letter-scene{align-items:flex-start;padding-top:42px;padding-bottom:55px}
+.letter{width:min(720px,100%);margin:auto;background:var(--paper);color:var(--ink);border:1px solid #c8ae78;box-shadow:0 24px 70px #061a15a8;position:relative;padding:clamp(24px,5vw,52px);text-align:right}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #c8b58e;pointer-events:none}
+.letter-top{text-align:center;color:#8a7653;font-size:12px;letter-spacing:3px;margin-bottom:24px}
+.letter-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.05;font-size:clamp(15px,3.7vw,18px);position:relative;z-index:1}
+.letter-bottom{text-align:center;color:#9a8156;margin-top:28px;font-family:Georgia,serif}
+.secret-intro{margin:38px auto 18px;text-align:center}
+.audio-list{display:grid;gap:13px;margin:25px auto 0;width:min(720px,100%)}
+.audio-card{background:#f5eedf;color:#3d392f;border:1px solid #c9b17e;border-radius:16px;padding:16px 17px;text-align:right;box-shadow:0 8px 22px #071b1640}
+.audio-title{font-weight:bold;color:#254b3b;margin-bottom:12px}
+.audio-controls{display:flex;align-items:center;gap:10px}
+.play{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#285c49;color:white;font-size:17px}
+.track{height:6px;background:#d9d0bd;border-radius:9px;flex:1;overflow:hidden;cursor:pointer}
+.progress{height:100%;width:0;background:#4c8062;border-radius:9px}
+.time{font-size:11px;color:#776d5d;direction:ltr;min-width:78px;text-align:left}
+.replay{border:1px solid #b9a47b;background:transparent;color:#66543b;border-radius:20px;padding:7px 10px;font-size:12px}
+.footer{color:#c9c0a9;text-align:center;font-size:12px;margin-top:32px}
+.sparkle{position:fixed;color:#ddc98e;opacity:.4;pointer-events:none;animation:twinkle 4s infinite ease-in-out}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.7;transform:scale(1.2)}}
+@media(max-width:480px){.gift-wrap{height:275px}.letter{padding:24px 20px}.audio-card{padding:13px}.time{min-width:65px}.replay{padding:6px 8px}}
+</style>
+</head>
+<body>
+<span class="sparkle" style="top:12%;left:12%">✦</span><span class="sparkle" style="top:24%;right:9%;animation-delay:1s">✧</span><span class="sparkle" style="bottom:18%;left:18%;animation-delay:2s">✦</span>
+<main>
+<section class="scene" id="welcome">
+ <div class="panel">
+  <div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div>
+  <h1 class="headline">14 — يوم بانا</h1>
+  <p class="sub">في هذا الصندوق حكاية صغيرة، ورسالة من القلب، ومفاجأة خبّأها أوس لكِ.</p>
+  <div class="gift-wrap">
+   <div class="gift" id="gift">
+    <div class="gift-box"></div><div class="lid"></div><div class="bow"></div><div class="heart">♥</div>
+   </div><div class="gift-glow"></div>
+  </div>
+  <button class="action" id="openGift">افتحي هديتك</button>
+ </div>
+</section>
+<section class="scene hidden letter-scene" id="letterScene">
+ <div class="panel fade-in">
+  <div class="eyebrow">A LETTER FOR BANA</div>
+  <article class="letter">
+   <div class="letter-top">✦ من أوس إلى بانا ✦</div>
+   <div class="letter-text" id="letterText"></div>
+   <div class="letter-bottom">💚</div>
+  </article>
+  <div style="text-align:center;margin-top:28px">
+   <p class="sub">وهذي مو كل المفاجأة… باقي لكِ شيء صغير.</p>
+   <button class="action" id="showAudio">افتحي المفاجأة السرية</button>
+  </div>
+ </div>
+</section>
+<section class="scene hidden letter-scene" id="audioScene">
+ <div class="panel fade-in">
+  <div class="eyebrow">14 VOICE NOTES — JUST FOR YOU</div>
+  <h2 class="headline">أصوات من أوس</h2>
+  <p class="sub">أربع عشرة لحظة صوتية، احتفظت بها لكِ. اختاري أي تسجيل واستمعي له.</p>
+  <div class="audio-list" id="audioList"></div>
+  <div class="footer">صُنعت بحب، لتبقى ذكرى جميلة 💚</div>
+ </div>
+</section>
+</main>
+<script>
+const letter = "الى بانتي \nل اجمل تفاصيل أيامي ول البنت الي م اعرف كيف أختصر وصصف عنها لو ايش ما طالت رسايلي\nكل عام وأنتي بخير بن بن \nوكل عام وأنتي تكبري سنة وتزدادي في عيني حلاوه🫦🤙\n بطريقة م عرف كيف أشرحها\n اليوم م تاريخ جديد اليوم هو اليوم الييي ولدت فيه البنتتت الي صارت جزء من حكاية أحبها \n بنت فحياتها ما عرفت انها فيوم بتكوننن مهمه فحياتي شخصصص \nومن الشخص ؟؟؟؟ انااااا يحضييي فييكككك🫠🫠🫠\nأحيانًا أحاول احصل كلمات توصفش\n بس الكلمات لو ايش م كثرت تبقى أصغر من الفكره الي  عندي عنك \nكيف اصف عيون أحب اتأملها؟ \nوكيف أصف صوت تقظر نبراته تخلي أبسط اللحظات مختلفة؟ \nوكيف أشرح أن تفاصيلك الصغيره لها مكان خاص ف ذاكرتي؟\nأحب فيك أشياء كثيره أحب طريقتك في الكلام ضحكتك عفويتك يا عفويهههه\n أسلوبك وحتى التفاصيل التي تخلييي منك بانا الي أعرفهاااااا\n أحب اختلافك وأحب عالمك الخاص اليي م يشبه حدد ( تخيلات الانمي وكذا)\nولو خيروني أتعرف عليك من اوللل \nاخترتك واختار أنه أعيش الحكاية مرههه أخرى بكل تفاصيلها فرحها زعلها نكدهااا ومشاكلهااا\n\nيارب  تكون سنتك الجديدهه مليانههه ب اللحظات الي تستاهليها \nوأن حصليي فيها من الفرح أكثر من الي تتمنيههه\nوانك تنشري معيي طبعا \nوانه فيها الطمأنينة أكثر من ما تتوقعيييي\n ياربببب تحققي أحلامك واحد واااحددد\n وأنه تبقى متمسكة بالأشياء الي تحبينها(اولها انا) وأنههه تعرفي دايماغا انكككك شخص مميز\nوأريدك تعرفي شيئ\n أنا م أحبك بس ف اللحظات الحلوه أو لما تكون الأمور سهلهه \nلكن أحب وجودك بكل تفاصيلههه\n وأحب أتعرف على جوانب جديدههه منك فكلللل اللايااامممم\n م اريد أنككك تكوني نسخة مثالية من أي حدد \nأريدك  تكوني أنتييي بانا التي أعرفها وأحبها\n\nولو كنتتت اقدر  أخليبييي لك هدية أكبر من هذا الصندوق\n كنت بخلي فيه كل اللحظات الحلوههه الي أتمنى لن نعيشها مع بعض \nوكل الاماكن الي أتمنى أن نزورها مع بعضض\n وكل الضحكات الي مع بعض الي لسا م جات\nجات وكل الذكريات التي لسا تنتظرنا\n\nعيد ميلاد سعيد بانتيي \n\nياربتكون هذه السنة بداية لاشياء حلوه كثيرة وان يبقى لك في كل يوم سبب جديد انك تضلي تبتسمي\nأحبشششش وااجد\n\n\n\nمن أوس\nالي اختارك من بين كل الحكايات عشان يحب حكايتك أنتي💚";
+const tracks = [{"file": "Perfect.m4a", "label": "06 — Perfect"}, {"file": "احلامنا.m4a", "label": "10 — أحلامنا"}, {"file": "اختبار.m4a", "label": "13 — اختبار عيد الميلاد"}, {"file": "اخر رساله.m4a", "label": "14 — آخر رسالة"}, {"file": "اشياء احبها فيش.m4a", "label": "08 — أشياء أحبها فيش"}, {"file": "اعلان اوس.m4a", "label": "09 — إعلان أوس"}, {"file": "بداية الحكاية.m4a", "label": "05 — بداية الحكاية"}, {"file": "تقليد.m4a", "label": "07 — تقليد بانا"}, {"file": "تهبيل.m4a", "label": "04 — تهبيل"}, {"file": "دلعع.m4a", "label": "12 — دلع بانتي"}, {"file": "عيد ميلادسعيد.m4a", "label": "01 — عيد ميلاد سعيد"}, {"file": "غزل.m4a", "label": "03 — غزل"}, {"file": "من القلب.m4a", "label": "02 — من القلب"}, {"file": "وجدتك.m4a", "label": "11 — Until I Found You"}];
+document.getElementById('letterText').textContent = letter;
+const gift = document.getElementById('gift');
+document.getElementById('openGift').addEventListener('click',()=>{
+  gift.classList.add('open');
+  document.getElementById('openGift').disabled=true;
+  setTimeout(()=>{
+    document.getElementById('welcome').classList.add('hidden');
+    document.getElementById('letterScene').classList.remove('hidden');
+    window.scrollTo(0,0);
+  },1500);
+});
+document.getElementById('showAudio').addEventListener('click',()=>{
+  document.getElementById('letterScene').classList.add('hidden');
+  document.getElementById('audioScene').classList.remove('hidden');
+  window.scrollTo(0,0);
+});
+const list=document.getElementById('audioList');
+const fmt=s=>{if(!Number.isFinite(s))return '0:00';const m=Math.floor(s/60),r=Math.floor(s%60);return `${m}:${String(r).padStart(2,'0')}`};
+tracks.forEach((t,i)=>{
+ const card=document.createElement('div');card.className='audio-card';
+ const title=document.createElement('div');title.className='audio-title';title.textContent=t.label;
+ const controls=document.createElement('div');controls.className='audio-controls';
+ const play=document.createElement('button');play.className='play';play.type='button';play.textContent='▶';play.setAttribute('aria-label','تشغيل '+t.label);
+ const track=document.createElement('div');track.className='track';track.setAttribute('role','slider');track.setAttribute('aria-label','تقدم التسجيل');
+ const progress=document.createElement('div');progress.className='progress';track.appendChild(progress);
+ const time=document.createElement('div');time.className='time';time.textContent='0:00 / 0:00';
+ const replay=document.createElement('button');replay.className='replay';replay.type='button';replay.textContent='إعادة';
+ const audio=new Audio('audio/'+encodeURIComponent(t.file));audio.preload='metadata';
+ play.addEventListener('click',async()=>{
+   if(audio.paused){document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause()});document.querySelectorAll('.play').forEach(b=>{if(b!==play)b.textContent='▶'});try{await audio.play();play.textContent='Ⅱ'}catch(e){play.textContent='▶';alert('تعذر تشغيل التسجيل. تأكدي من فتح الرابط بعد اكتمال تحميل الملفات.')}}else{audio.pause();play.textContent='▶'}
+ });
+ audio.addEventListener('timeupdate',()=>{progress.style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%';time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)});
+ audio.addEventListener('loadedmetadata',()=>{time.textContent='0:00 / '+fmt(audio.duration)});
+ audio.addEventListener('ended',()=>{play.textContent='▶';progress.style.width='0%'});
+ replay.addEventListener('click',()=>{audio.currentTime=0;audio.play().then(()=>play.textContent='Ⅱ').catch(()=>{});});
+ track.addEventListener('click',e=>{if(!audio.duration)return;const r=track.getBoundingClientRect();const ratio=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));audio.currentTime=ratio*audio.duration});
+ controls.append(play,track,time,replay);card.append(title,controls);list.appendChild(card);
+});
+</script>
+</body>
+</html>
